@@ -43,7 +43,7 @@ private:
 
     geometry_msgs::msg::TwistStamped cmd;        // 처음엔 전부 0
     cmd.header.stamp = this->now();
-    cmd.twist.linear.x = speed_;                 // 틈이 없으면 돌지 않고 곧장 간다
+    cmd.twist.linear.x = target ? speed_ : 0.0;                 // 틈이 없으면 돌지 않고 곧장 간다
     double heading = 0.0;
     if (target) {
       heading = std::atan2(target->y, target->x);                       // 틈의 가운데가 틀어진 각. 왼쪽이 +
